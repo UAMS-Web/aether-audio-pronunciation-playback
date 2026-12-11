@@ -1,4 +1,4 @@
-# Contributing to statamic-addon-template
+# Contributing to audio-pronunciation-playback
 
 <!-- uams-claude-skills:begin -->
 ## Branches and environments
