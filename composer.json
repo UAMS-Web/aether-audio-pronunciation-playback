@@ -1,12 +1,12 @@
 {
-    "name": "uams-web/statamic-addon-template",
-    "description": "Starting point for UAMS Statamic add-ons. Replace this description when you start an add-on from it.",
+    "name": "uams-web/audio-pronunciation-playback",
+    "description": "Plays a recording of how a person's name is pronounced on their profile page, in Statamic.",
     "keywords": [
         "statamic",
         "statamic-addon"
     ],
     "type": "statamic-addon",
-    "homepage": "https://github.com/UAMS-Web/statamic-addon-template",
+    "homepage": "https://github.com/UAMS-Web/aether-audio-pronunciation-playback",
     "authors": [
         {
             "name": "UAMS Web Services"
@@ -17,27 +17,27 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/UAMS-Web/statamic-addon-template/issues",
-        "source": "https://github.com/UAMS-Web/statamic-addon-template"
+        "issues": "https://github.com/UAMS-Web/aether-audio-pronunciation-playback/issues",
+        "source": "https://github.com/UAMS-Web/aether-audio-pronunciation-playback"
     },
     "autoload": {
         "psr-4": {
-            "UAMSWeb\\AddonTemplate\\": "src/"
+            "UAMSWeb\\AudioPronunciationPlayback\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "UAMSWeb\\AddonTemplate\\Tests\\": "tests/"
+            "UAMSWeb\\AudioPronunciationPlayback\\Tests\\": "tests/"
         }
     },
     "extra": {
         "statamic": {
-            "name": "Statamic Addon Template",
-            "description": "Replace this description when you start an add-on from the template."
+            "name": "Audio Pronunciation Playback",
+            "description": "Plays a recording of how a person's name is pronounced on their profile page."
         },
         "laravel": {
             "providers": [
-                "UAMSWeb\\AddonTemplate\\ServiceProvider"
+                "UAMSWeb\\AudioPronunciationPlayback\\ServiceProvider"
             ]
         },
         "composer-exit-on-patch-failure": true

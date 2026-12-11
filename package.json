@@ -1,5 +1,5 @@
 {
-    "name": "statamic-addon-template",
+    "name": "audio-pronunciation-playback",
     "private": true,
     "type": "module",
     "engines": {

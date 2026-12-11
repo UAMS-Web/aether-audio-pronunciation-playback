@@ -26,22 +26,12 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 
 ---
 
-## 2026-10-14: Started from the add-on template (repository setup)
+## 2026-12-11: Started from the add-on template (repository setup)
 
-**Decision.** This repository started from `UAMS-Web/statamic-addon-template`. It starts with the template's copy of the synced files, which gets no updates until the repository is added to the sync in `UAMS-Web/uams-claude-skills`. It has no `LICENSE`, and `composer.json` has no `license` field.
+**Decision.** This repository started from `UAMS-Web/statamic-addon-template` at `541fc6d`. The package is `uams-web/audio-pronunciation-playback` and the namespace is `UAMSWeb\AudioPronunciationPlayback`, the form for an add-on outside the Aether ecosystem. It has no `LICENSE`, and `composer.json` has no `license` field.
 
-**Why.** The template is itself a sync target (`UAMS-Web/uams-claude-skills#466`), so "Use this template" copies what its last sync left, and the first sync of the new repository brings those copies up to date. The license waits on the general decision from UAMS legal in `UAMS-Web/uams-statamic#261`.
+**Why.** The repository name has no `aether-` prefix, so the namespace takes no `Aether` level. The license waits on the general decision from UAMS legal in `UAMS-Web/uams-statamic#261`.
 
-**Rejected.** Copying a license from an existing add-on: legal has not decided which license applies.
+**Rejected.** An `UAMSWeb\Aether\` namespace: it is for add-ons in the Aether ecosystem. Copying a license from an existing add-on: legal has not decided which license applies.
 
-**Companion.** `UAMS-Web/uams-statamic#261`.
-
-## 2026-12-05: A template repository skips the wiki currency check (#134)
-
-**Decision.** `publish-wiki.yml` runs `check-wiki-current.mjs` before publishing, except where `github.event.repository.is_template` is true.
-
-**Why.** The template's `docs/wiki/` pages are skeletons that hold placeholder text on purpose, so the check would fail every publish there. A generated repository is not a template, so its copy of the workflow runs the check with no edit. If the field were ever absent from the event, the check would run, which fails the publish and leaves the wiki as it was.
-
-**Rejected.** A condition on the repository name: a rename of the template's name through a generated repository's files could carry the skip into it. Filling in the skeletons so that they pass: the placeholder text is what an add-on replaces. Removing the step from the template's copy: the add-ons would not inherit it.
-
-**Companion.** `UAMS-Web/statamic-addon-template#134`.
+**Companion.** `UAMS-Web/aether-audio-pronunciation-playback#2`.
