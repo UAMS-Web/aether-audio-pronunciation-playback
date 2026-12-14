@@ -35,3 +35,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** An `UAMSWeb\Aether\` namespace: it is for add-ons in the Aether ecosystem. Copying a license from an existing add-on: legal has not decided which license applies.
 
 **Companion.** `UAMS-Web/aether-audio-pronunciation-playback#2`.
+
+## 2026-12-14: Hold `statamic/cms` at 6.43.x (#17)
+
+**Decision.** `composer.lock` returns to `statamic/cms` `v6.43.2`, and `config.audit.ignore` in `composer.json` lists the three advisories that affect it. `.github/dependabot.yml` keeps ignoring `>= 6.44.0`.
+
+**Why.** The hold decided on 2026-12-02 (`UAMS-Web/uams-statamic#1523`) waits on the Statamic Forms 2.0 questions, and the add-on template ignores the same three advisories.
+
+**Rejected.** Lifting the hold here and keeping `6.44.3`, which `UAMS-Web/aether-audio-pronunciation-playback#10` had moved to without weighing the hold.
+
+**Companion.** `UAMS-Web/aether-audio-pronunciation-playback#17`.
