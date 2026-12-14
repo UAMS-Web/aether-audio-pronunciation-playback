@@ -6,15 +6,17 @@ name: CI
 # in that repository; its checks report as `checks / <job name> (<operating system>)`. The
 # `.claude/skills/code-quality/templates/ci.yml` template in UAMS-Web/uams-claude-skills is the
 # form this file adopts (UAMS-Web/uams-claude-skills#492). The jobs below the call are this
-# repository's own: they are not in the chain, so they stay here as plain jobs.
+# repository's own, so they stay here as plain jobs. `built-assets` stays one although the chain
+# has a `vite-build` input: its second step fails when the committed `resources/dist` is stale.
 #
 # THE PIN. `uses:` names a release tag of the reusable workflow, never a branch, so a change to
-# the chain reaches this repository only when the tag here moves. Dependabot does not move it.
-# `mutate: false` because the template's `src/` holds no code a mutator changes: the chain's full
-# mutation pass on a push to `main` would create no mutants and fail by design (measured:
-# `composer mutate -- --min=100` prints "0 Mutations for 0 Files created", exit 1). An add-on whose
-# `src/` has code deletes that input. With the input false the chain's `Chain result` job treats
-# the skipped `mutate` job as success and still fails on any other skipped job.
+# the chain reaches this repository only when the tag here moves. `.github/dependabot.yml` does
+# not ignore this pin, so Dependabot may propose a move.
+# `mutate: false` because `src/` holds only the service provider, no code a mutator changes: a full
+# mutation pass would create no mutants and fail by design (measured on the add-on template:
+# `composer mutate -- --min=100` prints "0 Mutations for 0 Files created", exit 1). Delete that
+# input once `src/` has code a mutator changes. With the input false the chain's `Chain result`
+# job treats the skipped `mutate` job as success and still fails on any other skipped job.
 #
 # RUN_REMOTE_CI: budget kill-switch.
 # GitHub Actions minutes bill at the organization level, one pool shared by every UAMS-Web
@@ -23,8 +25,8 @@ name: CI
 # `if: vars.RUN_REMOTE_CI != 'false'`: with the variable set to `false` the jobs report `skipped`
 # and consume no runner minutes; unset, or any other value, runs them as before. A skipped job
 # reports `Success`, so a green required check while the switch is off means nothing ran, not that
-# the code passed; `composer ci` is the gate then. The add-ons generated from this repository are
-# public, where minutes are free and nobody sets the variable, so the gate does nothing there.
+# the code passed; `composer ci` is the gate then. This repository is public, where minutes are
+# free and nobody sets the variable, so the gate does nothing here.
 # `scripts/remote-ci-gate.test.mjs` fails when a job is added without it.
 #
 # REQUIRED CHECKS. `main` requires three status checks by name, through the organization's atomic
@@ -56,9 +58,11 @@ on:
   schedule:
     - cron: '17 6 * * *'
 
-# A new push to a pull request cancels that pull request's stale run.
+# A new push to a pull request cancels that pull request's stale run, so a pull request keeps one
+# group. Every other run (a push to `main`, a scheduled or manual run) gets a group keyed on the
+# commit, so a later push never replaces it while it is queued.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
@@ -73,6 +77,8 @@ jobs:
     with:
       linux-only: true
       mutate: false
+      # Audits the `@pest-mutate-ignore` annotations without a mutation pass.
+      mutate-ignore: true
       mutate-paths: src
       # Reports, per test file a pull request changes, how it fares against the base branch's
       # source. It never gates. `tests/Unit` boots nothing; no other directory is measured yet.
@@ -214,8 +220,10 @@ jobs:
         with:
           php-version: '8.4'
 
+      # Test-only resolve of the oldest allowed versions, which advisories would otherwise rule
+      # out. Nothing installed here ships; every other install still blocks them.
       - name: Lower statamic/cms and its dependencies to their lowest allowed versions
-        run: composer update statamic/cms --prefer-lowest --with-all-dependencies --no-interaction --no-progress
+        run: composer update statamic/cms --prefer-lowest --with-all-dependencies --no-security-blocking --no-interaction --no-progress
 
       - name: Show the resolved statamic/cms
         run: composer show statamic/cms | grep -E '^(name|versions)'

@@ -30,8 +30,28 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 
 **Decision.** This repository started from `UAMS-Web/statamic-addon-template` at `541fc6d`. The package is `uams-web/audio-pronunciation-playback` and the namespace is `UAMSWeb\AudioPronunciationPlayback`, the form for an add-on outside the Aether ecosystem. It has no `LICENSE`, and `composer.json` has no `license` field.
 
-**Why.** The repository name has no `aether-` prefix, so the namespace takes no `Aether` level. The license waits on the general decision from UAMS legal in `UAMS-Web/uams-statamic#261`.
+**Why.** When the names were chosen the repository was named `audio-pronunciation-playback`, with no `aether-` prefix, so the namespace takes no `Aether` level. The repository has since been renamed `aether-audio-pronunciation-playback`; the package and namespace names did not change. The license waits on the general decision from UAMS legal in `UAMS-Web/uams-statamic#261`.
 
 **Rejected.** An `UAMSWeb\Aether\` namespace: it is for add-ons in the Aether ecosystem. Copying a license from an existing add-on: legal has not decided which license applies.
 
 **Companion.** `UAMS-Web/aether-audio-pronunciation-playback#2`.
+
+## 2026-12-14: Hold `statamic/cms` at 6.43.x (#17)
+
+**Decision.** `composer.lock` returns to `statamic/cms` `v6.43.2`, and `config.audit.ignore` in `composer.json` lists the three advisories that affect it. `.github/dependabot.yml` keeps ignoring `>= 6.44.0`.
+
+**Why.** The hold decided on 2026-12-02 (`UAMS-Web/uams-statamic#1523`) waits on the Statamic Forms 2.0 questions, and the add-on template ignores the same three advisories.
+
+**Rejected.** Lifting the hold here and keeping `6.44.3`, which `UAMS-Web/aether-audio-pronunciation-playback#10` had moved to without weighing the hold.
+
+**Companion.** `UAMS-Web/aether-audio-pronunciation-playback#17`.
+
+## 2026-12-14: Require `statamic/cms` `^6.43.2` (#14)
+
+**Decision.** `composer.json` requires `statamic/cms` `^6.43.2`, and the lowest-version CI leg tests `6.43.2`.
+
+**Why.** The repository owner decided that every repository raises its floor to `^6.43.2`.
+
+**Rejected.** Keeping `^6.35`.
+
+**Companion.** `UAMS-Web/aether-audio-pronunciation-playback#14`.
