@@ -15,7 +15,7 @@
     ],
     "dictionaries": ["project-words"],
     "overrides": [
-        // cspell:ignore PKSA cweagans pestphp pixelfear analyse
+        // cspell:ignore PKSA cweagans pestphp pixelfear analyse paratest Stache uniqid
         // composer.json holds names that cannot be reworded: vendor names, PHPStan's own `analyse`
         // subcommand and the advisory IDs `config.audit.ignore` lists.
         {
@@ -25,7 +25,9 @@
                 "\\b(cweagans|pestphp|pixelfear)\\b",
                 "\\bphpstan analyse\\b"
             ]
-        }
+        },
+        // Tool and function names in the agent instructions.
+        { "filename": "AGENTS.md", "words": ["paratest", "pestphp", "Stache", "uniqid"] }
     ],
     // scripts/spell.mjs reads files with --dot so .github/ and .githooks/ are checked, which also makes
     // every other dot-path reachable. Each exclusion below is deliberate.
