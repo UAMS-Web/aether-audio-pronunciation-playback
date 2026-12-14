@@ -6,7 +6,7 @@ The add-on is at its start: the repository holds the template's scaffold and no 
 
 ## Requirements
 
-This add-on needs PHP 8.4 or later and Statamic 6.35 or later, matching `composer.json`.
+This add-on needs PHP 8.4 or later and Statamic 6.43.2 or later, matching `composer.json`.
 
 ## Installation
 
