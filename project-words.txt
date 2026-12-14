@@ -504,6 +504,7 @@ settingsscreen
 sfwd
 shapetype
 Shivam
+shivammathur
 shopt
 shortpixel
 showinfo
