@@ -1,6 +1,6 @@
 {
     "name": "uams-web/audio-pronunciation-playback",
-    "description": "Plays a recording of how a person's name is pronounced on their profile page, in Statamic.",
+    "description": "Plays a recording of how a word or name is pronounced, from its IPA, in Statamic. A person's name on their profile page is the first example.",
     "keywords": [
         "statamic",
         "statamic-addon"
@@ -33,7 +33,7 @@
     "extra": {
         "statamic": {
             "name": "Audio Pronunciation Playback",
-            "description": "Plays a recording of how a person's name is pronounced on their profile page."
+            "description": "Plays a recording of how a word or name is pronounced, from its IPA."
         },
         "laravel": {
             "providers": [

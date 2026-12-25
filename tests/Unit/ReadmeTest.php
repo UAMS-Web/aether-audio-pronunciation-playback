@@ -71,7 +71,7 @@ it('carries neither check as a job of its own in ci.yml', function (): void {
         ->and($workflow)->not->toContain('check-mutation-instrument.php');
 });
 
-it('passes mutate: false to the shared chain until the add-on has code to mutate', function (): void {
+it('passes mutate: false to the shared chain until a mutation pass has been measured on src/', function (): void {
     // Read the workflow, so a change to the call there fails here
     $workflow = (string) file_get_contents(dirname(__DIR__, 2).'/.github/workflows/ci.yml');
 

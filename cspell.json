@@ -15,7 +15,7 @@
     ],
     "dictionaries": ["project-words"],
     "overrides": [
-        // cspell:ignore PKSA cweagans pestphp pixelfear analyse paratest Stache uniqid
+        // cspell:ignore PKSA cweagans pestphp pixelfear analyse paratest Stache uniqid Siobhan Siobhán SSML nosniff
         // composer.json holds names that cannot be reworded: vendor names, PHPStan's own `analyse`
         // subcommand and the advisory IDs `config.audit.ignore` lists.
         {
@@ -27,7 +27,15 @@
             ]
         },
         // Tool and function names in the agent instructions.
-        { "filename": "AGENTS.md", "words": ["paratest", "pestphp", "Stache", "uniqid"] }
+        { "filename": "AGENTS.md", "words": ["paratest", "pestphp", "Stache", "uniqid"] },
+        // The worked example pronounces a name (a proper noun) and its IPA transcription, which is
+        // data the add-on is given, not prose; SSML is the speech-markup standard's own name, and
+        // `nosniff` is the value of the `X-Content-Type-Options` header the audio route sends.
+        {
+            "filename": "{README.md,src/**,tests/**,config/**}",
+            "words": ["Siobhan", "Siobhán", "SSML", "nosniff"],
+            "ignoreRegExpList": ["[\\w'\u02c8]*[\\u0250-\\u02ff][\\w\\u0250-\\u02ff'\u02c8]*"]
+        }
     ],
     // scripts/spell.mjs reads files with --dot so .github/ and .githooks/ are checked, which also makes
     // every other dot-path reachable. Each exclusion below is deliberate.

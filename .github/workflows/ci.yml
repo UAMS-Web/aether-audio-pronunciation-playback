@@ -12,11 +12,11 @@ name: CI
 # THE PIN. `uses:` names a release tag of the reusable workflow, never a branch, so a change to
 # the chain reaches this repository only when the tag here moves. `.github/dependabot.yml` does
 # not ignore this pin, so Dependabot may propose a move.
-# `mutate: false` because `src/` holds only the service provider, no code a mutator changes: a full
-# mutation pass would create no mutants and fail by design (measured on the add-on template:
-# `composer mutate -- --min=100` prints "0 Mutations for 0 Files created", exit 1). Delete that
-# input once `src/` has code a mutator changes. With the input false the chain's `Chain result`
-# job treats the skipped `mutate` job as success and still fails on any other skipped job.
+# `mutate: false` because no mutation pass has been measured on `src/` since it gained code
+# (UAMS-Web/aether-audio-pronunciation-playback#33): a pass with survivors fails the chain, so it
+# is turned on once a dispatched run on a scratch branch shows none left unexplained. Delete that
+# input then. With the input false the chain's `Chain result` job treats the skipped `mutate` job
+# as success and still fails on any other skipped job.
 #
 # RUN_REMOTE_CI: budget kill-switch.
 # GitHub Actions minutes bill at the organization level, one pool shared by every UAMS-Web
@@ -76,6 +76,9 @@ jobs:
     if: vars.RUN_REMOTE_CI != 'false'
     with:
       linux-only: true
+      # The feature writes audio files to disk, so the suite also runs on Windows, where paths and
+      # file locking differ (UAMS-Web/aether-audio-pronunciation-playback#33).
+      windows-jobs: pest
       mutate: false
       # Audits the `@pest-mutate-ignore` annotations without a mutation pass.
       mutate-ignore: true
