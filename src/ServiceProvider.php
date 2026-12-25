@@ -26,6 +26,8 @@ class ServiceProvider extends AddonServiceProvider
      *
      * @var list<class-string<Tags>>
      */
+    // PCOV records no line for a property default; the tag's registration is asserted in PlayControlTest
+    // @pest-mutate-ignore: RemoveArrayItem
     protected $tags = [
         PronunciationPlayback::class,
     ];
@@ -67,8 +69,6 @@ class ServiceProvider extends AddonServiceProvider
     #[\Override]
     public function register(): void
     {
-        parent::register();
-
         // The cache reads its directory from config
         $this->app->singleton(AudioCache::class, fn (): AudioCache => new AudioCache(self::setting('cache_path')));
 

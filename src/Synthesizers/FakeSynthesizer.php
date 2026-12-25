@@ -19,6 +19,8 @@ final class FakeSynthesizer implements Synthesizer
     /**
      * @var int The number of times `synthesize()` has been called.
      */
+    // PCOV records no line for a property default, so its mutants read as uncovered; the count is asserted in PronunciationsTest
+    // @pest-mutate-ignore: IncrementInteger, DecrementInteger
     public int $calls = 0;
 
     /**

@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Config;
 use Statamic\Facades\Antlers;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use UAMSWeb\AudioPronunciationPlayback\AudioCache;
+use UAMSWeb\AudioPronunciationPlayback\Contracts\Synthesizer;
 use UAMSWeb\AudioPronunciationPlayback\Pronunciations;
 use UAMSWeb\AudioPronunciationPlayback\Synthesizers\FakeSynthesizer;
 
@@ -174,7 +175,7 @@ it('refuses an engine class that is not a synthesizer', function (): void {
 
     // Expect the refusal to name the class
     expect(fn () => app(Pronunciations::class)->make('Siobhan', 'ʃɪˈvɔːn'))
-        ->toThrow(InvalidArgumentException::class, 'stdClass');
+        ->toThrow(InvalidArgumentException::class, 'The audio-pronunciation-playback engine `odd` (stdClass) does not implement '.Synthesizer::class.'.');
 });
 
 it('makes nothing when no engine is configured', function (): void {
@@ -206,4 +207,23 @@ it('refuses a setting that is not a non-empty string', function (): void {
 
     // Expect the refusal to name the setting
     expect(fn () => app(Pronunciations::class))->toThrow(InvalidArgumentException::class, '`voice` setting');
+});
+
+it('renders nothing for a blank parameter even when audio exists for the blank value', function (string $text, string $ipa, string $parameters): void {
+    // Make audio for the blank value itself, so only the parameter check can stop the render
+    app(Pronunciations::class)->make($text, $ipa);
+
+    // Expect nothing rendered
+    expect(renderPlayControl($parameters))->toBe('');
+})->with([
+    'blank text' => ['', 'ʃɪˈvɔːn', 'text="" ipa="ʃɪˈvɔːn"'],
+    'blank ipa' => ['Siobhan', '', 'text="Siobhan" ipa=""'],
+]);
+
+it('trims the parameters before looking the audio up', function (): void {
+    // Make audio under the trimmed values
+    app(Pronunciations::class)->make('Siobhan', 'ʃɪˈvɔːn');
+
+    // Expect a player for padded parameters
+    expect(renderPlayControl('text="  Siobhan " ipa=" ʃɪˈvɔːn  "'))->toContain('<audio');
 });

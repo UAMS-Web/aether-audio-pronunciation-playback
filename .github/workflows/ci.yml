@@ -12,11 +12,9 @@ name: CI
 # THE PIN. `uses:` names a release tag of the reusable workflow, never a branch, so a change to
 # the chain reaches this repository only when the tag here moves. `.github/dependabot.yml` does
 # not ignore this pin, so Dependabot may propose a move.
-# `mutate: false` because no mutation pass has been measured on `src/` since it gained code
-# (UAMS-Web/aether-audio-pronunciation-playback#33): a pass with survivors fails the chain, so it
-# is turned on once a dispatched run on a scratch branch shows none left unexplained. Delete that
-# input then. With the input false the chain's `Chain result` job treats the skipped `mutate` job
-# as success and still fails on any other skipped job.
+# The mutation pass runs on every pull request over `src/` (`mutate-paths` below): a dispatched run on a
+# scratch branch measured 124 mutants with none left unexplained
+# (UAMS-Web/aether-audio-pronunciation-playback#42).
 #
 # RUN_REMOTE_CI: budget kill-switch.
 # GitHub Actions minutes bill at the organization level, one pool shared by every UAMS-Web
@@ -83,7 +81,6 @@ jobs:
       # `composer stan` and `composer test`, so a release that breaks the add-on on a fresh host is
       # seen here (UAMS-Web/aether-audio-pronunciation-playback#44).
       compatibility-highest: true
-      mutate: false
       # Audits the `@pest-mutate-ignore` annotations without a mutation pass.
       mutate-ignore: true
       mutate-paths: src
