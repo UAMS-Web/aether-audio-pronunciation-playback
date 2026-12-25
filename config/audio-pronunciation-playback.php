@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use UAMSWeb\AudioPronunciationPlayback\Synthesizers\FakeSynthesizer;
+
 /*
 |--------------------------------------------------------------------------
 | Add-on configuration
@@ -14,17 +16,33 @@ declare(strict_types=1);
 |
 |     php artisan vendor:publish --tag=audio-pronunciation-playback-config
 |
-| Rename this file to `config/<handle>.php` when the package is renamed. Delete
-| it, and the config test in `tests/Integration/ServiceProviderTest.php`, if the
-| add-on has no settings.
-|
-| Give every setting a comment saying what it does and which values it takes,
-| and a default that is safe to leave unset.
+| Every setting has a default that is safe to leave unset: with no `engine`, the
+| add-on plays audio that is already cached and makes none.
 |
 */
 
 return [
 
-    // 'some_key' => 'default',
+    // The engine that makes audio from a text and its IPA. A name from `engines` below, or
+    // null for none: the play control then renders only audio that is already cached, and
+    // making audio throws. The engine's name is part of every cache key, so changing it
+    // makes new audio and leaves the old files alone.
+    'engine' => null,
+
+    // The engines this host knows: a name mapped to a class that implements
+    // `UAMSWeb\AudioPronunciationPlayback\Contracts\Synthesizer`. An adapter package adds
+    // its own entry here. `fake` makes placeholder bytes, not speech, and is for trying
+    // the control before a real engine exists.
+    'engines' => [
+        'fake' => FakeSynthesizer::class,
+    ],
+
+    // The voice the engine speaks with, in the engine's own terms. Part of every cache key.
+    'voice' => 'default',
+
+    // The directory the audio files are kept in, created on the first write. It must be
+    // writable by the application. Audio is public once the control renders it, so keep
+    // nothing else here.
+    'cache_path' => storage_path('app/pronunciation-audio'),
 
 ];
