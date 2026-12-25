@@ -37,12 +37,15 @@ afterEach(function (): void {
 /**
  * Render the control the way a template does.
  *
+ * The third argument marks the template trusted, as a view file is: Antlers
+ * runs no tag in an untrusted string, so without it every render is empty.
+ *
  * @param  string  $parameters  The tag's parameters, as written in Antlers.
  * @return string The rendered markup.
  */
 function renderPlayControl(string $parameters): string
 {
-    return trim((string) Antlers::parse('{{ pronunciation_playback '.$parameters.' }}'));
+    return trim((string) Antlers::parse('{{ pronunciation_playback '.$parameters.' }}', [], true));
 }
 
 it('renders nothing when no audio is cached, and never calls the engine to make some', function (): void {
