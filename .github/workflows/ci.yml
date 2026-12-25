@@ -79,6 +79,10 @@ jobs:
       # The feature writes audio files to disk, so the suite also runs on Windows, where paths and
       # file locking differ (UAMS-Web/aether-audio-pronunciation-playback#33).
       windows-jobs: pest
+      # Raises `statamic/cms` and its dependencies to the newest versions the constraint allows and runs
+      # `composer stan` and `composer test`, so a release that breaks the add-on on a fresh host is
+      # seen here (UAMS-Web/aether-audio-pronunciation-playback#44).
+      compatibility-highest: true
       mutate: false
       # Audits the `@pest-mutate-ignore` annotations without a mutation pass.
       mutate-ignore: true
