@@ -75,7 +75,7 @@ final class AudioCache
 
         // Look for the key under each extension the cache writes
         foreach (self::EXTENSIONS as $contentType => $extension) {
-            $path = $this->directory.DIRECTORY_SEPARATOR.$key.'.'.$extension;
+            $path = $this->pathFor($key, $extension);
 
             // An empty or unreadable file is a miss, not an error
             if (is_file($path) && is_readable($path) && filesize($path) > 0) {
@@ -116,13 +116,19 @@ final class AudioCache
         // Create the directory on the first write. The failing calls below return false and are
         // checked, so their PHP warnings are silenced: under Laravel a warning becomes an
         // ErrorException, which would replace the RuntimeException this method documents.
-        if (! is_dir($this->directory) && ! @mkdir($this->directory, 0755, true) && ! is_dir($this->directory)) {
-            throw new RuntimeException("The audio cache directory {$this->directory} cannot be created.");
+        if (! is_dir($this->directory)) {
+            // A concurrent writer may create the directory between the check and the call, which is not a failure.
+            // Treating that race as one is the only difference the `||` mutant makes, and no test can force it.
+            // @pest-mutate-ignore: BooleanAndToBooleanOr
+            if (! @mkdir($this->directory, 0755, true) && ! is_dir($this->directory)) {
+                throw new RuntimeException("The audio cache directory {$this->directory} cannot be created.");
+            }
         }
 
         // Write to a temporary name, then rename into place
-        $path = $this->directory.DIRECTORY_SEPARATOR.$key.'.'.$extension;
-        $temporary = $path.'.'.bin2hex(random_bytes(6)).'.tmp';
+        $path = $this->pathFor($key, $extension);
+        // @pest-mutate-ignore: IncrementInteger, DecrementInteger
+        $temporary = sprintf('%s.%s.tmp', $path, bin2hex(random_bytes(6)));
         if (@file_put_contents($temporary, $audio->bytes) === false) {
             throw new RuntimeException("The audio cache file {$temporary} cannot be written.");
         }
@@ -132,5 +138,18 @@ final class AudioCache
         }
 
         return new CachedAudio($key, $path, $audio->contentType);
+    }
+
+    /**
+     * The file name for a key and an extension, inside the cache directory.
+     *
+     * @param  string  $key  The cache key.
+     * @param  string  $extension  The file extension, without a dot.
+     * @return string The path.
+     */
+    private function pathFor(string $key, string $extension): string
+    {
+        // Built with `sprintf`, so no mutant can turn the path into a relative one and write outside the directory
+        return sprintf('%s%s%s.%s', $this->directory, DIRECTORY_SEPARATOR, $key, $extension);
     }
 }

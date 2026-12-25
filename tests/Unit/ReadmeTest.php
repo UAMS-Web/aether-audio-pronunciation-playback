@@ -71,12 +71,13 @@ it('carries neither check as a job of its own in ci.yml', function (): void {
         ->and($workflow)->not->toContain('check-mutation-instrument.php');
 });
 
-it('passes mutate: false to the shared chain until a mutation pass has been measured on src/', function (): void {
+it('leaves the mutation pass on in the shared chain call', function (): void {
     // Read the workflow, so a change to the call there fails here
     $workflow = (string) file_get_contents(dirname(__DIR__, 2).'/.github/workflows/ci.yml');
 
-    // Expect the call to turn the mutation pass off
-    expect($workflow)->toContain('mutate: false');
+    // Expect no input that turns the pass off, and the paths it covers
+    expect($workflow)->not->toContain('mutate: false')
+        ->and($workflow)->toContain('mutate-paths: src');
 });
 
 it('links the files it points readers to, and they exist', function (): void {
